@@ -90,6 +90,17 @@
     if (missing) missing.hidden = false;
   }
 
+  // Benday's Send feedback opens this page with its version, device and
+  // server: fill those fields (never overwriting what was typed).
+  try {
+    var given = new URLSearchParams(window.location.search);
+    ['app', 'device', 'server'].forEach(function (name) {
+      var el = form.elements[name];
+      var v = given.get(name);
+      if (el && v && !el.value) el.value = v.slice(0, 120);
+    });
+  } catch (e) { /* old browser: the fields stay empty */ }
+
   var labels = { bug: 'bug', idea: 'enhancement', question: 'question' };
   var prefixes = { bug: 'Bug', idea: 'Idea', question: 'Question' };
 
